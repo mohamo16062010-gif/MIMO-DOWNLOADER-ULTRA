@@ -1,192 +1,111 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d1c">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MIMO DOWNLOADER ULTRA</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#090d1c;color:#fff;
- font-family:Arial,sans-serif;min-height:100vh;
- background-image:radial-gradient(ellipse at 50% 0%,#30216b 0%,transparent 55%);
+ margin:0;min-height:100vh;padding:25px 15px;
+ font-family:Arial,sans-serif;color:white;
+ background:linear-gradient(135deg,#080d20,#211044,#101b3b);
+ display:flex;justify-content:center;align-items:center
 }
-header{
- padding:22px 7%;display:flex;justify-content:space-between;
- align-items:center;border-bottom:1px solid #ffffff18;
+.container{
+ width:100%;max-width:600px;padding:30px;
+ background:#ffffff10;border:1px solid #ffffff25;
+ border-radius:24px;box-shadow:0 15px 50px #0006
 }
-.logo{font-size:23px;font-weight:900;color:#a995ff}
-.logo span{color:white}
-nav{font-size:13px;color:#c4c2dd}
-main{max-width:850px;margin:65px auto;padding:20px;text-align:center}
-.tag{display:inline-block;padding:10px 17px;border-radius:30px;
- background:#ffffff12;color:#c2aaff;border:1px solid #ffffff20}
-h1{font-size:clamp(32px,7vw,56px);margin:25px 0 12px}
-h1 span{color:#a48cff}
-.sub{color:#b5b8d0;line-height:1.9}
-.panel{
- margin:35px auto;padding:25px;border-radius:24px;
- background:#ffffff0c;border:1px solid #ffffff20;
- box-shadow:0 20px 80px #0005;
-}
-.input-wrap{position:relative}
+.logo{text-align:center;font-size:34px;font-weight:bold;color:#b99aff}
+.subtitle{text-align:center;color:#ccc;margin:12px 0 30px}
 input{
- width:100%;padding:19px 17px;border-radius:13px;
- border:1px solid #45476b;background:#0b1022;
- color:white;font-size:15px;outline:none;
+ width:100%;padding:17px;border-radius:12px;
+ border:1px solid #777;background:#10172b;color:white;
+ font-size:15px;direction:ltr;outline:none
 }
-input:focus{border-color:#a48cff}
 button{
- border:0;border-radius:13px;padding:17px;
- background:linear-gradient(110deg,#7055ff,#ad55f7);
- color:white;font-size:16px;font-weight:bold;
- cursor:pointer;
+ width:100%;padding:16px;margin-top:15px;
+ border:0;border-radius:12px;background:linear-gradient(90deg,#713cff,#a34bff);
+ color:white;font-size:17px;font-weight:bold
 }
-#start{width:100%;margin-top:13px}
-button:disabled{opacity:.5;cursor:wait}
-#message{margin-top:20px;line-height:1.9;color:#d4d0ef}
-.preview{display:none;margin-top:20px}
-video{width:100%;max-height:320px;border-radius:15px;background:#000}
-.features{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:13px;margin-top:35px
+button:disabled{opacity:.5}
+#message{text-align:center;margin-top:20px;line-height:1.7;color:#d9caff}
+.note{
+ margin-top:25px;padding:15px;border-radius:12px;
+ background:#ffffff0c;color:#bbb;font-size:13px;line-height:1.8
 }
-.feature{
- padding:22px 10px;border-radius:16px;
- background:#ffffff0b;border:1px solid #ffffff17
-}
-.feature b{display:block;margin:10px 0}
-.feature small{color:#b0b3ca;line-height:1.7}
-.history{
- margin-top:30px;text-align:right;background:#ffffff09;
- border:1px solid #ffffff17;border-radius:16px;padding:18px
-}
-.history h3{margin-top:0}
-.history p{font-size:13px;color:#b7bad0;overflow-wrap:anywhere}
-.clear{background:#30334d;font-size:13px;padding:10px;width:auto}
-footer{text-align:center;padding:35px;color:#858ba9;font-size:12px}
-.note{font-size:12px;color:#9298b5;line-height:1.8;margin-top:18px}
-@media(max-width:600px){
- main{margin:35px auto}
- .features{grid-template-columns:1fr}
- header{padding:18px}
-}
+.footer{text-align:center;margin-top:25px;color:#888;font-size:12px}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">MIMO <span>ULTRA</span></div>
- <nav>VIDEO DOWNLOADER</nav>
-</header>
+<div class="container">
+ <div class="logo">MIMO DOWNLOADER</div>
+ <div class="subtitle">أداة تنزيل الفيديوهات من الروابط المباشرة</div>
 
-<main>
- <div class="tag">✦ PREMIUM VIDEO TOOL</div>
- <h1>حمّل فيديوهاتك <span>بسهولة</span></h1>
- <p class="sub">
- أضف رابط فيديو مباشرًا، وشاهد معاينته وحمّله عندما يسمح المصدر بذلك.
- </p>
+ <input id="videoUrl" type="url" placeholder="ضع رابط ملف الفيديو هنا">
 
- <section class="panel">
-  <input id="url" type="url" dir="ltr"
-   placeholder="https://example.com/video.mp4">
-  <button id="start">تحليل الفيديو</button>
-  <div id="message">ضع رابط فيديو مباشرًا للبدء.</div>
+ <button id="start">تنزيل الفيديو</button>
 
-  <div class="preview" id="preview">
-   <video id="player" controls></video>
-   <button id="download" style="width:100%;margin-top:14px">
-    تنزيل الفيديو
-   </button>
-  </div>
-  <p class="note">
-   يدعم الموقع الروابط المباشرة التي تسمح بالوصول من المتصفح.
-   قد تمنع بعض المواقع المعاينة أو التنزيل بسبب إعدادات الحماية.
-  </p>
- </section>
+ <div id="message">أدخل رابط فيديو مباشر بصيغة HTTPS.</div>
 
- <section class="features">
-  <div class="feature">⚡<b>سهل وسريع</b><small>واجهة بسيطة وواضحة</small></div>
-  <div class="feature">🎬<b>معاينة الفيديو</b><small>شاهد الفيديو قبل التنزيل</small></div>
-  <div class="feature">🔒<b>خصوصيتك مهمة</b><small>لا نطلب كلمة مرورك</small></div>
- </section>
+ <div class="note">
+  يدعم التطبيق روابط ملفات الفيديو المباشرة التي تنتهي بخدمة تنزيل متاحة.
+  يجب أن يكون لديك حق تنزيل الفيديو أو إذن صاحبه.
+  لا يدعم تجاوز تسجيل الدخول أو حماية المنصات.
+ </div>
 
- <section class="history">
-  <h3>📥 سجل الروابط</h3>
-  <div id="history">لا توجد روابط محفوظة.</div>
-  <button class="clear" id="clear">مسح السجل</button>
- </section>
-</main>
-
-<footer>MIMO DOWNLOADER ULTRA © 2026</footer>
+ <div class="footer">MIMO ULTRA • الإصدار الأول</div>
+</div>
 
 <script>
-const $=id=>document.getElementById(id);
-let currentUrl="";
+const button=document.getElementById("start");
+const message=document.getElementById("message");
+const input=document.getElementById("videoUrl");
 
-function saveHistory(url){
- let list=JSON.parse(localStorage.getItem("mimoHistory")||"[]");
- list=[url,...list.filter(x=>x!==url)].slice(0,8);
- localStorage.setItem("mimoHistory",JSON.stringify(list));
- showHistory();
-}
-function showHistory(){
- let list=JSON.parse(localStorage.getItem("mimoHistory")||"[]");
- $("history").innerHTML=list.length
- ?list.map(x=>"<p>"+escapeText(x)+"</p>").join("")
- :"لا توجد روابط محفوظة.";
-}
-function escapeText(s){
- return s.replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
+button.addEventListener("click",async()=>{
+ const url=input.value.trim();
 
-$("start").onclick=async()=>{
- const value=$("url").value.trim();
- let parsed;
- try{
-  parsed=new URL(value);
-  if(!["http:","https:"].includes(parsed.protocol))throw Error();
- }catch(e){
-  $("message").textContent="الرابط غير صحيح. تحقق منه وحاول مجددًا.";
+ if(!url){
+  message.textContent="يرجى إدخال رابط الفيديو أولاً.";
   return;
  }
- currentUrl=parsed.href;
- $("start").disabled=true;
- $("preview").style.display="none";
- $("message").textContent="جارٍ محاولة الوصول إلى الفيديو...";
+
+ if(!url.startsWith("https://")){
+  message.textContent="يجب أن يبدأ الرابط بـ HTTPS.";
+  return;
+ }
+
+ button.disabled=true;
+ message.textContent="جارٍ التحقق من الرابط وتنزيل الفيديو...";
+
  try{
-  const response=await fetch(currentUrl,{mode:"cors"});
-  if(!response.ok)throw Error("تعذر الوصول إلى الملف.");
-  const type=response.headers.get("content-type")||"";
-  if(!type.startsWith("video/"))throw Error("الرابط لا يشير إلى ملف فيديو مباشر.");
+  const response=await fetch("/download?url="+encodeURIComponent(url));
+
+  if(!response.ok){
+   let error={};
+   try{error=await response.json()}catch(e){}
+   throw new Error(error.error||"تعذر تنزيل الفيديو.");
+  }
+
   const blob=await response.blob();
   const objectUrl=URL.createObjectURL(blob);
-  $("player").src=objectUrl;
-  $("preview").style.display="block";
-  $("message").textContent="تم العثور على الفيديو. يمكنك معاينته وتنزيله.";
-  saveHistory(currentUrl);
-  $("download").onclick=()=>{
-   const a=document.createElement("a");
-   a.href=objectUrl;
-   a.download="mimo-video";
-   a.click();
-  };
- }catch(e){
-  $("message").textContent=
-   "لم نتمكن من جلب الفيديو. قد لا يسمح المصدر بالوصول من المتصفح أو قد لا يكون الرابط مباشرًا. جرّب رابط MP4 مباشرًا يسمح بالتنزيل.";
+  const a=document.createElement("a");
+  a.href=objectUrl;
+  a.download="mimo-video";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  message.textContent="بدأ تنزيل الفيديو بنجاح.";
+  setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
+
+ }catch(error){
+  message.textContent=error.message||"حدث خطأ أثناء التنزيل.";
  }finally{
-  $("start").disabled=false;
+  button.disabled=false;
  }
-};
-$("clear").onclick=()=>{
- localStorage.removeItem("mimoHistory");
- showHistory();
-};
-showHistory();
+});
 </script>
 </body>
 </html>
-
